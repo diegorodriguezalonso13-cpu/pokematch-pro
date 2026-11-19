@@ -192,3 +192,54 @@ async function testObtenerPokemons() {
 }
 
 testObtenerPokemons();
+
+//P006
+const timerElement = document.getElementById("timer");
+// Variables de estado del tiempo, las dos comentadas ya están definidas tal cual arriba l24,l25
+//let secondsElapsed = 0;
+//let timerInterval = null;
+let timerRunning = false;
+/**
+ * Formatea los segundos totales a formato MM:SS usando padStart
+ */
+function formatTime(totalSeconds) {
+  const minutes = Math.floor(totalSeconds / 60);
+  const seconds = totalSeconds % 60;
+
+  const formattedMinutes = String(minutes).padStart(2, "0");
+  const formattedSeconds = String(seconds).padStart(2, "0");
+
+  return `${formattedMinutes}:${formattedSeconds}`;
+}
+
+/**
+ * Inicia el cronómetro visual de la partida
+ */
+function startTimer() {
+  if (timerRunning) return;
+  timerRunning = true;
+
+  timerInterval = setInterval(() => {
+    secondsElapsed++;
+    if (timerElement) {
+      timerElement.textContent = formatTime(secondsElapsed);
+    }
+  }, 1000);
+}
+
+/**
+ * Detiene el cronómetro
+ */
+function stopTimer() {
+  clearInterval(timerInterval);
+  timerRunning = false;
+}
+
+const botonReset = document.getElementById("restart-btn");
+botonReset.addEventListener("click", () => {
+  if (timerRunning && timerInterval != null) {
+    stopTimer();
+  } else {
+    startTimer();
+  }
+});
