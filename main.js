@@ -243,3 +243,52 @@ botonReset.addEventListener("click", () => {
     startTimer();
   }
 });
+//P007
+/**
+ * Clase que representa una carta individual en PokéMatch Pro
+ */
+class Card {
+  constructor(name, image) {
+    this.name = name; // Nombre del Pokémon
+    this.image = image; // URL del sprite de la PokéAPI
+    this.isFlipped = false; // Estado de giro
+    this.isMatched = false; // Estado de emparejamiento
+  }
+}
+/**
+ * Clase principal que gestiona la lógica del juego de memoria
+ */
+class MemoryGame {
+  constructor(totalPairs = 6) {
+    this.totalPairs = totalPairs;
+    this.moves = 0;
+    this.matchedPairs = 0;
+    this.hasFlippedCard = false;
+    this.lockBoard = false;
+    this.firstCard = null;
+    this.secondCard = null;
+    this.cards = [];
+  }
+
+  /**
+   * Reinicia los valores de la partida
+   */
+  resetGame() {
+    this.moves = 0;
+    this.matchedPairs = 0;
+    this.hasFlippedCard = false;
+    this.lockBoard = false;
+    this.firstCard = null;
+    this.secondCard = null;
+    console.log("[MemoryGame] Partida reiniciada.");
+  }
+}
+// Instanciación del juego y prueba de clases
+const gameInstance = new MemoryGame(6);
+const testCard = new Card(
+  "pikachu",
+  "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/25.png",
+);
+
+console.log("Instancia de MemoryGame creada:", gameInstance);
+console.log("Instancia de Card creada:", testCard);
